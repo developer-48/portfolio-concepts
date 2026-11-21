@@ -14,8 +14,8 @@
     context.clearRect(0, 0, width, height);
     const t = time * .00013;
     const glow = context.createRadialGradient(follower.x, follower.y, 0, follower.x, follower.y, 350);
-    glow.addColorStop(0, 'rgba(128,91,207,.10)');
-    glow.addColorStop(1, 'rgba(128,91,207,0)');
+    glow.addColorStop(0, 'rgba(190,162,122,.065)');
+    glow.addColorStop(1, 'rgba(190,162,122,0)');
     context.fillStyle = glow;
     context.fillRect(0, 0, width, height);
     for (let line = 0; line < 19; line++) {
@@ -31,7 +31,7 @@
           + scrollFlow * Math.sin(x / width * Math.PI) * 25;
         if (!step) context.moveTo(x, y); else context.lineTo(x, y);
       }
-      context.strokeStyle = line % 3 === 0 ? 'rgba(170,148,219,.115)' : 'rgba(137,150,191,.065)';
+      context.strokeStyle = line % 3 === 0 ? 'rgba(193,183,161,.15)' : 'rgba(165,174,162,.085)';
       context.lineWidth = line % 3 === 0 ? .8 : .65;
       context.stroke();
     }

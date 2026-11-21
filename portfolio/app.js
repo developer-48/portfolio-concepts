@@ -20,7 +20,11 @@
   document.querySelectorAll('[data-showcase]').forEach(button => button.addEventListener('click', () => {
     const key = button.dataset.showcase, project = projects[key];
     document.querySelectorAll('[data-showcase]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-    document.querySelectorAll('[data-shot]').forEach(image => image.classList.toggle('is-active', image.dataset.shot === key));
+    document.querySelectorAll('[data-shot]').forEach(image => {
+      const active = image.dataset.shot === key;
+      image.classList.toggle('is-active', active);
+      image.setAttribute('aria-hidden', String(!active));
+    });
     document.getElementById('showcase-link').href = project.url;
     document.getElementById('showcase-link').setAttribute('aria-label', 'Открыть ' + project.title);
     document.getElementById('showcase-caption').textContent = project.caption;
@@ -38,7 +42,7 @@
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.from('.hero h1', { y: 22, duration: 1.05, ease: 'power3.out' });
-    document.querySelectorAll('.media-image img').forEach(image => gsap.fromTo(image, { scale: 1.06, yPercent: -1.8 }, { scale: 1.06, yPercent: 1.8, ease: 'none', scrollTrigger: { trigger: image.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
+    document.querySelectorAll('.project-media:not(.media-donuts, .media-kf21) .media-image img').forEach(image => gsap.fromTo(image, { scale: 1.06, yPercent: -1.8 }, { scale: 1.06, yPercent: 1.8, ease: 'none', scrollTrigger: { trigger: image.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
     gsap.to('.hero-specialty', { x: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
   });
   document.fonts.ready.then(() => ScrollTrigger.refresh());
