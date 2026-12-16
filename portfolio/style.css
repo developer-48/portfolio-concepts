@@ -33,3 +33,22 @@
   .profile-overview p { margin-top: 11px; max-width: 40ch; }
   .experience-list > div, .stack-list > div { grid-template-columns: minmax(0, .73fr) minmax(0, 1.27fr); gap: 8px 14px; }
 }
+
+.hero-intro > p + p { margin-top: 12px; }
+
+@media (min-width: 781px) {
+  .hero-heading { align-items: center; }
+  .hero-intro > p { max-width: 380px; }
+}
+
+.showcase-select { flex-wrap: wrap; }
+.showcase-select button { white-space: nowrap; }
+.showcase-image:is([data-shot="luch"], [data-shot="conference"], [data-shot="atlas"]) {
+  object-fit: contain;
+  object-position: center;
+}
+.showcase-stage[data-project="conference"] { background: #252449; }
+.showcase-stage[data-project="atlas"] { background: #101216; }
+@media (max-width: 780px) {
+  .showcase-select { justify-content: flex-start; }
+}

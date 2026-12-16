@@ -2,9 +2,9 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Лендинги, сайты для бизнеса и интерфейсы. Юсуп Сагариев, Грозный. В разработке с 2021 года."><title>Юсуп Сагариев — фронтенд-разработчик</title>
-<link rel="stylesheet" href="../shared/typography.css"><link rel="stylesheet" href="style.css?v=warm-1"><link rel="stylesheet" href="depth.css?v=warm-1">
+<link rel="stylesheet" href="../shared/typography.css"><link rel="stylesheet" href="style.css?v=warm-3"><link rel="stylesheet" href="depth.css?v=warm-1">
 <script src="../shared/gsap.min.js" defer></script><script src="../shared/ScrollTrigger.min.js" defer></script>
-<script src="background.js?v=warm-1" defer></script><script src="app.js?v=warm-2" defer></script><script src="depth.js" defer></script></head>
+<script src="background.js?v=warm-1" defer></script><script src="app.js?v=cases-20261217-3" defer></script><script src="depth.js" defer></script></head>
 <body><a class="skip" href="#main">К содержимому</a>
 <canvas id="flow-background" aria-hidden="true"></canvas><div class="ambient" aria-hidden="true"></div>
 <header class="site-header container">
@@ -16,11 +16,25 @@
 <main id="main">
 <section class="hero container" id="hero">
  <div class="hero-topline"><span class="location"><svg class="icon " aria-hidden="true"><use href="../shared/icons.svg#map-pin"></use></svg>Грозный · Работаю с 2021 года</span><span class="hero-specialty">Лендинги / Сайты / Интерфейсы</span></div>
- <div class="hero-heading"><h1>Сайты, в которых<br><span>всё на своём месте.</span></h1><div class="hero-intro"><p>Я Юсуп. Разрабатываю сайты для бизнеса. В KF21 веду фронтенд личных кабинетов. Более крупные проекты делаем с командой.</p><a class="text-contact" href="https://t.me/developer_48" target="_blank" rel="noopener"><svg class="icon " aria-hidden="true"><use href="../shared/icons.svg#send"></use></svg>Расскажите о вашей задаче</a></div></div>
+ <div class="hero-heading"><h1>Сайты, в которых<br><span>всё на своём месте.</span></h1><div class="hero-intro"><p>Создаю сайты для бизнеса и образования — от лендингов до многостраничных проектов. Дорабатываю дизайн и выстраиваю путь посетителя от знакомства с проектом до заявки.</p>
+   <p>Более крупные проекты делаю вместе с командой. Разрабатываем внутренние системы, которые помогают компаниям автоматизировать бизнес-процессы.</p><a class="text-contact" href="https://t.me/developer_48" target="_blank" rel="noopener"><svg class="icon " aria-hidden="true"><use href="../shared/icons.svg#send"></use></svg>Расскажите о вашей задаче</a></div></div>
  <div class="hero-showcase">
-   <div class="showcase-toolbar"><div class="showcase-select" role="group" aria-label="Проект на первом экране"><button data-showcase="donuts" aria-pressed="true"><span>01</span>39 Donuts</button><button data-showcase="kf21" aria-pressed="false"><span>02</span>KF21</button></div><span class="showcase-label">Несколько моих работ</span></div>
-   <a id="showcase-link" class="showcase-stage" href="https://developer-48.github.io/39donuts-franchise-concept-demo/" target="_blank" rel="noopener" aria-label="Открыть 39 Donuts"><img class="showcase-image" data-shot="kf21" aria-hidden="true" src="assets/kf21.webp" width="1600" height="720" alt="Первый экран KF21" loading="lazy"><img class="showcase-image is-active" data-shot="donuts" src="assets/39-donuts.webp" width="1600" height="720" alt="Первый экран 39 Donuts" fetchpriority="high"><span class="showcase-open"><svg class="icon " aria-hidden="true"><use href="../shared/icons.svg#external-link"></use></svg>Открыть сайт</span></a>
-   <div class="showcase-foot"><span id="showcase-caption">Редизайн сайта франшизы · Дизайн и разработка</span><a href="#work">О проектах подробнее <svg class="icon " aria-hidden="true"><use href="../shared/icons.svg#mouse"></use></svg></a></div>
+   <div class="showcase-toolbar">
+     <div class="showcase-select" role="group" aria-label="Проект на первом экране">
+       <button type="button" data-showcase="donuts" aria-pressed="true">39 Donuts</button>
+       <button type="button" data-showcase="kf21" aria-pressed="false">KF21</button>
+       <button type="button" data-showcase="luch" aria-pressed="false">ЛУЧ</button>
+       <button type="button" data-showcase="conference" aria-pressed="false">Конференция</button>
+       <button type="button" data-showcase="atlas" aria-pressed="false">ATLAS</button>
+     </div>
+     <span class="showcase-label">Несколько моих работ</span>
+   </div>
+   <a id="showcase-link" class="showcase-stage" data-project="donuts" href="https://developer-48.github.io/39donuts-franchise-concept-demo/" target="_blank" rel="noopener" aria-label="Открыть 39 Donuts"><img class="showcase-image" data-shot="kf21" aria-hidden="true" src="assets/kf21.webp" width="1600" height="720" alt="Первый экран KF21" loading="lazy"><img class="showcase-image is-active" data-shot="donuts" src="assets/39-donuts.webp" width="1600" height="720" alt="Первый экран 39 Donuts" fetchpriority="high">
+     <img class="showcase-image" data-shot="luch" aria-hidden="true" src="assets/luch.webp" width="1440" height="788" alt="Первый экран олимпиады «ЛУЧ»" loading="lazy">
+     <img class="showcase-image" data-shot="conference" aria-hidden="true" src="assets/conference.webp" width="1440" height="788" alt="Первый экран конференции KF21" loading="lazy">
+     <img class="showcase-image" data-shot="atlas" aria-hidden="true" src="assets/atlas.webp?v=9" width="1440" height="900" alt="Первый экран ATLAS" loading="lazy">
+     <span class="showcase-open"><svg class="icon " aria-hidden="true"><use href="../shared/icons.svg#external-link"></use></svg>Открыть сайт</span></a>
+   <div class="showcase-foot"><span id="showcase-caption" aria-live="polite">Редизайн сайта франшизы · Дизайн и разработка</span><a href="#work">О проектах подробнее <svg class="icon " aria-hidden="true"><use href="../shared/icons.svg#mouse"></use></svg></a></div>
  </div>
 </section>
 <section id="work" class="work container">
@@ -53,13 +67,41 @@
   </div></div>
 </article>
 
+<article class="project-case" id="case-luch">
+  <a class="project-media media-luch" href="https://olymp.kf21.ru/" target="_blank" rel="noopener" aria-label="Открыть сайт проекта Олимпиада «ЛУЧ»">
+    <div class="media-bar"><span><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#monitor"></use></svg>Олимпиада «ЛУЧ»</span><span class="open-icon"><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#external-link"></use></svg></span></div>
+    <div class="media-image"><img src="assets/luch.webp" width="1440" height="788" alt="Первый экран сайта проекта Олимпиада «ЛУЧ»" loading="lazy"></div>
+    <div class="media-caption"><span>Сайт школьной олимпиады</span><span>Посмотреть сайт <svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#external-link"></use></svg></span></div>
+  </a>
+  <div class="project-info"><span class="case-number">03</span><div>
+    <p class="eyebrow">Сайт школьной олимпиады</p><h3>Олимпиада «ЛУЧ»</h3><p class="case-intro">Сайт всероссийского математического конкурса для школьников. Информационная страница, регистрация и оплата участия.</p>
+    <div class="contribution"><span>Мой вклад</span><p>Доработал исходную концепцию дизайна и полностью реализовал фронтенд: страницы олимпиады, форму со справочником школ и сценарий перехода к оплате с отображением результата.</p></div>
+    <div class="case-tags"><span>Форма участия</span><span>Интеграция оплаты</span></div>
+    <button class="detail-link" data-case="luch"><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#files"></use></svg>Подробнее о проекте</button>
+  </div></div>
+</article>
+
+<article class="project-case" id="case-conference">
+  <a class="project-media media-conference" href="https://educonf.kf21.ru/" target="_blank" rel="noopener" aria-label="Открыть сайт проекта Конференция KF21">
+    <div class="media-bar"><span><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#monitor"></use></svg>Конференция KF21</span><span class="open-icon"><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#external-link"></use></svg></span></div>
+    <div class="media-image"><img src="assets/conference.webp" width="1440" height="788" alt="Первый экран сайта проекта Конференция KF21" loading="lazy"></div>
+    <div class="media-caption"><span>Сайт образовательной конференции</span><span>Посмотреть сайт <svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#external-link"></use></svg></span></div>
+  </a>
+  <div class="project-info"><span class="case-number">04</span><div>
+    <p class="eyebrow">Сайт образовательной конференции</p><h3>Конференция KF21</h3><p class="case-intro">Сайт конференции «Классы Физтех XXI: среда для STEM-мышления» с расписанием по онлайн-залам, карточками спикеров и секцией для докладов.</p>
+    <div class="contribution"><span>Мой вклад</span><p>Доработал дизайн по исходным референсам и полностью реализовал фронтенд: программу с фильтрацией по залам, карточки спикеров и форму регистрации участников.</p></div>
+    <div class="case-tags"><span>Интерактивная программа</span><span>Регистрация</span></div>
+    <button class="detail-link" data-case="conference"><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#files"></use></svg>Подробнее о проекте</button>
+  </div></div>
+</article>
+
 <article class="project-case" id="case-atlas">
   <a class="project-media media-atlas" href="../atlas/" target="_blank" rel="noopener" aria-label="Открыть ATLAS">
     <div class="media-bar"><span><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#monitor"></use></svg>ATLAS</span><span class="open-icon"><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#external-link"></use></svg></span></div>
     <div class="media-image"><img src="assets/atlas.webp?v=9" width="1440" height="900" alt="Первый экран сайта ATLAS" loading="lazy"></div>
     <div class="media-caption"><span>Детейлинг-студия · Личный концепт</span><span>Посмотреть сайт <svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#external-link"></use></svg></span></div>
   </a>
-  <div class="project-info"><span class="case-number">03</span><div>
+  <div class="project-info"><span class="case-number">05</span><div>
     <p class="eyebrow">Детейлинг-студия · Личный концепт</p><h3>ATLAS</h3><p class="case-intro">Сайт детейлинга с подробным составом услуг, этапами работы и подбором ухода под автомобиль.</p>
     <div class="contribution"><span>Мой вклад</span><p>Разработал дизайн и четыре страницы. Создал расчёт программы с учётом класса автомобиля и дополнений, интерактивную схему и скачивание персонального брифа.</p></div>
     <div class="case-tags"><span>4 страницы</span><span>Подбор и расчёт программы</span></div>
@@ -103,7 +145,7 @@
    <div><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#shield-check"></use></svg><div><h5>Роли и права доступа</h5><p>Разделы и действия зависят от роли. Родителю нужна информация о своих детях, преподавателю — о своих группах, сотрудникам — инструменты для их области ответственности.</p></div></div>
   </div></div>
   <div class="role-stories"><div><span class="role-icon"><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#house"></use></svg></span><h4>Родителю</h4><p>Выбрать ребёнка, посмотреть расписание, посещаемость и учебные материалы. Проверить оплату, получить уже заполненные документы и пройти нужный этап оформления.</p></div><div><span class="role-icon"><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#calendar-days"></use></svg></span><h4>Преподавателю</h4><p>Работать со своими группами и занятиями, вести журнал, отмечать посещаемость и результаты. Использовать учебные материалы и готовить доступные отчёты.</p></div><div><span class="role-icon"><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#panels-top-left"></use></svg></span><h4>Сотрудникам проекта</h4><p>Сопровождать учащихся, распределять их по группам и работать с расписаниями. Обрабатывать документы и финансовые задачи с учётом роли и выданных прав.</p></div></div>
-  <footer class="business-contribution"><p><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#code-xml"></use></svg>Моя работа</p><div><p>Моя роль в KF21 — тимлид фронтенд-направления. Веду разработку и развитие личных кабинетов, связываю пользовательские сценарии с сервисами платформы.</p><p>Формы и таблицы, фильтрация, документы и скачивание файлов, обработка ошибок, состояния операций и доступы. Важна вся последовательность действий — от выбора ученика до понятного результата.</p></div></footer>
+  <footer class="business-contribution"><p><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#code-xml"></use></svg>Моя работа</p><div><p>Разработал фронтенд платформы KF21 с нуля. Сейчас руковожу командой фронтенда и отвечаю за развитие личных кабинетов.</p><p>Формы и таблицы, фильтрация, документы и скачивание файлов, обработка ошибок, состояния операций и доступы. Важна вся последовательность действий — от выбора ученика до понятного результата.</p></div></footer>
  </article>
  <article class="business-case case-operations" id="system-bron" aria-labelledby="bron-system-title">
   <header class="business-head"><div><p class="case-kicker"><span>02 / Бизнес-система</span><svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#workflow"></use></svg>Розница и франшизы</p><h3 id="bron-system-title">BronService<span>Единая среда для сложных задач.</span></h3></div><div class="business-intro"><p>Внутренняя платформа для бизнеса с несколькими подразделениями и уровнями управления.</p><p>В одном продукте пересекаются повседневные операции, управление ресурсами и работа команды. Интерфейс учитывает организационную структуру и ответственность каждого пользователя.</p></div></header>
@@ -136,12 +178,12 @@
  <div class="profile-grid">
   <div class="profile-overview">
    <h2 id="experience">Опыт работы</h2>
-   <p>С 2021 года занимаюсь фронтендом. Могу реализовать сайт по готовому макету или разработать дизайн и собрать сайт с нуля.</p>
+   <p>С 2021 года занимаюсь фронтендом. Делаю сайты для бизнеса и образования: дорабатываю дизайн, собираю адаптивные страницы и подключаю формы заявок и регистрации. В крупных проектах вместе с командой разрабатываю личные кабинеты и внутренние системы.</p>
   </div>
   <dl class="experience-list">
-   <div><dt><a href="#system-kf21">KF21 <svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#chevron-right"></use></svg></a></dt><dd><strong>Тимлид фронтенда</strong><p>Веду разработку кабинетов для родителей, преподавателей и сотрудников. Работаю с учебными сценариями, документами и правами доступа.</p></dd></div>
+   <div><dt><a href="#system-kf21">KF21 <svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#chevron-right"></use></svg></a></dt><dd><strong>Тимлид фронтенда</strong><p>С нуля разработал фронтенд личных кабинетов. Сейчас отвечаю за развитие интерфейсов платформы и работу команды фронтенда.</p></dd></div>
    <div><dt><a href="#system-bron">BronService <svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#chevron-right"></use></svg></a></dt><dd><strong>Фронтенд-разработчик</strong><p>Разрабатывал рабочие интерфейсы для сотрудников и руководителей, связывал их с сервисами платформы.</p></dd></div>
-   <div><dt><a href="#work">Сайты для бизнеса <svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#chevron-right"></use></svg></a></dt><dd><strong>Дизайн и разработка</strong><p>Сделал редизайн 39 Donuts и реализовал публичный сайт KF21 по макету.</p></dd></div>
+   <div><dt><a href="#work">Сайты для бизнеса <svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#chevron-right"></use></svg></a></dt><dd><strong>Дизайн и разработка</strong><p>Сделал редизайн 39 Donuts и реализовал публичный сайт KF21 по макету. Доработал дизайн и полностью реализовал фронтенд сайтов конференции KF21 и олимпиады «ЛУЧ».</p></dd></div>
   </dl>
  </div>
  <div class="profile-grid profile-stack" id="stack">
