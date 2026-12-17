@@ -152,8 +152,8 @@ h1 span { display: block }
 #case-kf21 { --matte: #a7b3ec }
 #case-luch { --matte: #e9d998 }
 #case-conference { --matte: #69669c }
-#case-atlas { --matte: #283535; grid-column: 1/-1 }
-#case-atlas .project-media { aspect-ratio: 2.28 }
+#case-atlas { --matte: #111412 }
+#case-atlas .project-media { aspect-ratio: 2 }
 .project-media:before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg,#fff3, transparent 46%,#17101624), repeating-radial-gradient(ellipse at 82% 150%, transparent 0 5%, #fff2 5.1%, transparent 5.3%); z-index: -1 }
 .project-media img { width: 87%; border-radius: 8px; box-shadow: 0 24px 48px -16px #21132a52, 0 8px 18px -8px #21132a24; transition: transform .7s cubic-bezier(.22,.61,.36,1) }
 #case-atlas .project-media img { width: 100%; height: 100%; position: absolute; object-fit: cover; object-position: 50% 42%; border-radius: 0 }
@@ -178,7 +178,6 @@ h1 span { display: block }
 .showcase-select button[aria-pressed=true] :is(span,.icon) { color: var(--accent); opacity: 1 }
 .showcase-select button[aria-pressed=true], .showcase-select button:hover { color: var(--ink) }
 .showcase-stage { display: block; position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1.8; background: var(--panel) }
-.showcase-stage[data-project="atlas"] { background: #101216 }
 .showcase-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .4s }
 .showcase-image.is-active { opacity: 1 }
 .showcase-open { top: auto; bottom: 14px; right: 14px; padding: 12px 18px }
@@ -286,7 +285,7 @@ dialog::backdrop { background: #07080dbd; backdrop-filter: blur(7px) }
   .view-switch { gap: 6px }
   .view-switch button { width: 41px; height: 41px }
   .project-grid:not([hidden]) { grid-template-columns: minmax(0,1fr); gap: 38px }
-  .project-media, #case-atlas .project-media { aspect-ratio: 1.65; border-radius: 14px }
+  .project-media { aspect-ratio: 1.65; border-radius: 14px }
   .open-icon { padding: 8px; top: 7px; right: 7px }
   .open-icon .icon { width: 16px; height: 16px }
   .project-info { padding-top: 16px }

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 30">
+  <title>ATLAS</title>
+  <g fill="#f3f5f2">
+    <path d="M0 29 17 1h9l17 28H32L21.5 10 11 29zM39 1h39v7H63v21h-9V8H39zM84 1h9v21h23l-4 7H84zM116 29l17-28h9l17 28h-11l-10.5-19L127 29zM200 1v7h-27q-2.5 0-2.5 2t2.5 2h18q10 0 10 8.5T191 29h-29v-7h27q2.5 0 2.5-2t-2.5-2h-18q-10 0-10-8.5T171 1z"/>
+  </g>
+</svg>

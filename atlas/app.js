@@ -8,38 +8,149 @@
   function observeImage(image){if(!image?.dataset.src)return;if(imageObserver)imageObserver.observe(image);else{image.src=image.dataset.src;delete image.dataset.src;}}
   document.querySelectorAll('img[data-src]').forEach(observeImage);
   const services = {
-    film: {title:'Защита, которая остаётся незаметной.',text:'Плёнка на участках, которые первыми встречают дорогу. Подготовка, точная посадка на геометрию детали и аккуратная обработка краёв.',image:'../assets/atlas-v9/film.webp',alt:'Укладка прозрачной защитной плёнки на капот зелёного Porsche 911',caption:'01 / Защита кузова',items:['Подбор зон и материала','Очистка и подготовка поверхности','Оклейка и контроль прилегания'],price:85000,time:'3–4 дня',href:'protection.html'},
-    polish: {title:'Глубина цвета. Чистота отражений.',text:'Перед коррекцией оценивают лак и характер дефектов. Подход и интенсивность работы подбираются для конкретной поверхности.',image:'../assets/atlas-v9/polish.webp',alt:'Полировка капота Porsche 911 машинкой с мягким кругом',caption:'02 / Восстановление блеска',items:['Оценка состояния лакокрасочного покрытия','Согласование степени коррекции','Финишная обработка и контроль света'],price:24000,time:'1–2 дня',href:'paint.html'},
-    coating: {title:'Последний штрих имеет значение.',text:'Защитный состав наносят на подготовленную поверхность. Он дополняет уход за кузовом и помогает сохранить аккуратный внешний вид.',image:'../assets/atlas-v9/coating.webp',alt:'Нанесение керамического состава аппликатором на зелёный кузов Porsche 911',caption:'03 / Защитные составы',items:['Подготовка поверхности перед нанесением','Выбор состава под задачу','Выдержка и рекомендации по уходу'],price:14000,time:'от 1 дня',href:'paint.html'},
-    interior: {title:'Приятно снова оказаться внутри.',text:'Деликатный уход за материалами, к которым вы прикасаетесь каждый день. Салон разбирают на зоны, а не обрабатывают одним универсальным средством.',image:'../assets/atlas-v9/interior.webp',alt:'Деликатная чистка кожаного сиденья в салоне Porsche 911',caption:'04 / Уход за интерьером',items:['Оценка материалов и загрязнений','Очистка кожи, текстиля и пластика','Сушка и проверка труднодоступных зон'],price:11000,time:'1–2 дня',href:'interior.html'}
+    film: {title:'Защита кузова плёнкой',text:'Оклеиваем капот, передний бампер, крылья и зеркала. Прозрачная плёнка принимает на себя мелкие удары камней и сохраняет заводской лак.',image:'../assets/atlas-v9/film.webp',alt:'Укладка прозрачной защитной плёнки на капот зелёного Porsche 911',caption:'01 / Защита кузова',items:['Подбор зон и материала','Очистка и подготовка поверхности','Оклейка и контроль прилегания'],price:85000,time:'3–4 дня',href:'protection.html'},
+    polish: {title:'Полировка кузова',text:'Под направленным светом на лаке видна сетка мелких царапин. Подбираем круг и пасту на пробном участке, чтобы вернуть глянец и сохранить слой лака.',image:'../assets/atlas-v9/polish.webp',alt:'Полировка капота Porsche 911 машинкой с мягким кругом',caption:'02 / Восстановление блеска',items:['Оценка состояния лакокрасочного покрытия','Согласование степени коррекции','Финишная обработка и контроль света'],price:24000,time:'1–2 дня',href:'paint.html'},
+    coating: {title:'Керамическое покрытие',text:'Наносим керамику на чистый обезжиренный лак. Вода собирается в капли и скатывается, а дорожную грязь легче смыть.',image:'../assets/atlas-v9/coating.webp',alt:'Нанесение керамического состава аппликатором на зелёный кузов Porsche 911',caption:'03 / Защитные составы',items:['Подготовка поверхности перед нанесением','Выбор состава под задачу','Выдержка и рекомендации по уходу'],price:14000,time:'от 1 дня',href:'paint.html?service=coating'},
+    interior: {title:'Химчистка салона',text:'Чистим сиденья, дверные карты и ковры. Подбираем средства для каждого материала, чтобы сохранить матовую фактуру кожи и мягкость ворса.',image:'../assets/atlas-v9/interior.webp',alt:'Деликатная чистка кожаного сиденья в салоне Porsche 911',caption:'04 / Уход за интерьером',items:['Оценка материалов и загрязнений','Очистка кожи, текстиля и пластика','Сушка и проверка труднодоступных зон'],price:11000,time:'1–2 дня',href:'interior.html'}
   };
-  function renderService(key){
-    const item=services[key]; if(!item||!$('#a-service-panel'))return;
-    document.querySelectorAll('[data-service]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.service===key)));
-    const previous=$('#a-service-panel img');if(previous)imageObserver?.unobserve(previous);
-    $('#a-service-panel').innerHTML=`<div class="service-image"><img data-src="${item.image}" alt="${item.alt}" width="1536" height="1024" loading="lazy" fetchpriority="low"><span>${item.caption}</span></div><div class="service-description"><h3>${item.title}</h3><p>${item.text}</p><ul>${item.items.map(text=>`<li>${icon('check')}${text}</li>`).join('')}</ul><div class="service-facts"><div><small>Демонстрационная цена</small><b>от ${money(item.price)}</b></div><div><small>Ориентир по времени</small><b>${item.time}</b></div></div><a class="a-button secondary" href="${item.href}">Разобраться в услуге<span>${icon('layers')}</span></a></div>`;
-    observeImage($('#a-service-panel img'));
-    if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      const photo=$('#a-service-panel .service-image img');
-      gsap.fromTo(photo,{opacity:.35,scale:1.035},{opacity:1,scale:1,duration:.7,ease:'power2.out'});
+  const hero = $('.a-hero');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function showFrame(images, index) {
+    images.forEach((image, i) => {
+      image.classList.toggle('is-current', i === index);
+      image.setAttribute('aria-hidden', String(i !== index));
+    });
+  }
+
+  if (hero) {
+    const stage = $('.gallery-images');
+    const images = [...stage.querySelectorAll('img')];
+    const thumbs = [...document.querySelectorAll('.gallery-thumbs button')];
+    const scale = $('.frame-scale');
+    let frame = 0;
+    function selectFrame(index) {
+      frame = (index + images.length) % images.length;
+      showFrame(images, frame);
+      thumbs.forEach((button, i) => button.setAttribute('aria-pressed', String(i === frame)));
+      scale.querySelector('span').textContent = String(frame + 1).padStart(2, '0');
+      scale.style.setProperty('--frame', frame * 100 + '%');
+      $('#gallery-caption').textContent = images[frame].alt;
     }
-    window.ScrollTrigger?.refresh();
-  }
-  document.querySelectorAll('[data-service]').forEach(button=>button.addEventListener('click',()=>renderService(button.dataset.service)));
-  renderService('film');
+    thumbs.forEach((button, i) => button.addEventListener('click', () => selectFrame(i)));
+    hero.querySelectorAll('[data-step]').forEach(button => {
+      button.addEventListener('click', () => selectFrame(frame + Number(button.dataset.step)));
+    });
+    hero.addEventListener('keydown', event => {
+      if (!event.target.closest('.hero-bottom') || !['ArrowRight','ArrowLeft'].includes(event.key)) return;
+      event.preventDefault();
+      selectFrame(frame + (event.key === 'ArrowRight' ? 1 : -1));
+      if (event.target.closest('.gallery-thumbs')) thumbs[frame].focus({preventScroll:true});
+    });
+    let start;
+    hero.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch' && event.isPrimary && !event.target.closest('a,button')) start = event;
+    });
+    hero.addEventListener('pointercancel', () => start = null);
+    hero.addEventListener('pointerup', event => {
+      if (event.pointerId !== start?.pointerId) return;
+      const dx = event.clientX - start.clientX, dy = event.clientY - start.clientY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) selectFrame(frame - Math.sign(dx));
+      start = null;
+    });
 
-  const steps=[...document.querySelectorAll('[data-process-step]')];
-  function highlight(step,index){
-    steps.forEach(item=>item.classList.toggle('is-current',item===step));
-    $('#process-number').textContent=step.dataset.processStep;
-    $('#process-caption').textContent=step.dataset.caption;
-    $('.process-meter span').style.width=((index+1)/steps.length*100)+'%';
-  }
-  if(steps.length){
-    highlight(steps[0],0);
-    if(window.ScrollTrigger)steps.forEach((step,index)=>ScrollTrigger.create({trigger:step,start:'top 65%',onEnter:()=>highlight(step,index),onLeaveBack:()=>highlight(steps[Math.max(0,index-1)],Math.max(0,index-1))}));
+    if (window.gsap && window.ScrollTrigger) {
+      const motion = gsap.matchMedia();
+      motion.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.hero-copy > *', { y: 18, opacity: 0, duration: .78, stagger: .07, ease: 'power3.out', clearProps:'opacity,transform' });
+        gsap.to(stage, { yPercent: 9, scale: 1.055, ease: 'none',
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .6 } });
+        gsap.from('.programs a', { y: 36, stagger: .08, duration: .9, ease: 'power3.out',
+          scrollTrigger: { trigger: '.programs', start: 'top 94%', once: true }, clearProps: 'transform' });
+      });
+      motion.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+        const reflection = document.createElement('i');
+        stage.append(reflection);
+        const horizontal = gsap.quickTo(reflection,'x',{duration:.85, ease:'power2.out'});
+        const vertical = gsap.quickTo(reflection,'y',{duration:.85, ease:'power2.out'});
+        function shine(event) {
+          const bounds = hero.getBoundingClientRect();
+          horizontal(event.clientX - bounds.left);
+          vertical(event.clientY - bounds.top);
+        }
+        hero.addEventListener('pointermove', shine);
+        return () => {
+          hero.removeEventListener('pointermove', shine);
+          reflection.remove();
+        };
+      });
+    }
   }
 
+  function setupServices() {
+    const panel = $('#a-service-panel');
+    if (!panel) return;
+    const tabs = [...document.querySelectorAll('[data-service]')];
+    const photos = tabs.map(button => {
+      const item = services[button.dataset.service];
+      return `<img data-src="${item.image}" alt="${item.alt}" width="1536" height="1024" loading="lazy" fetchpriority="low">`;
+    });
+    panel.innerHTML = `<div class="service-image">${photos.join('')}<span></span></div><div class="service-description"></div>`;
+    const images = [...panel.querySelectorAll('img')];
+    images.forEach(observeImage);
+    const copy = panel.querySelector('.service-description');
+    function activate(index) {
+      const item = services[tabs[index].dataset.service];
+      tabs.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      showFrame(images, index);
+      panel.querySelector('.service-image span').textContent = item.caption;
+      copy.innerHTML = `<h3>${item.title}</h3>
+        <p>${item.text}</p>
+        <ul>${item.items.map(text => `<li>${icon('check')}${text}</li>`).join('')}</ul>
+        <div class="service-facts">
+          <div><small>Стоимость</small><b>от ${money(item.price)}</b></div>
+          <div><small>Срок</small><b>${item.time}</b></div>
+        </div>
+        <a class="a-button secondary" href="${item.href}">Подробнее об услуге ${icon('chevron-right')}</a>`;
+      if (window.gsap && !reduced.matches) {
+        gsap.fromTo(copy.children, { y: 8, opacity: .5 }, { y: 0, opacity: 1, duration: .38, stagger: .035, ease: 'power2.out', clearProps: 'transform,opacity' });
+      }
+    }
+    tabs.forEach((button, i) => button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') !== 'true') activate(i);
+    }));
+    const selected = new URLSearchParams(location.search).get('service');
+    activate(Math.max(0, tabs.findIndex(button => button.dataset.service === selected)));
+  }
+  setupServices();
+
+  // The paint page serves two tabs. Keep the route back to the chosen service.
+  if (new URLSearchParams(location.search).get('service') === 'coating') {
+    const back = $('.route-back[data-coating-return]');
+    if (back) {
+      back.href = back.dataset.coatingReturn;
+      const image = $('.detail-body img');
+      image.src = services.coating.image;
+      image.alt = services.coating.alt;
+    }
+  }
+
+  const menu = $('[data-menu]');
+  document.addEventListener('click', event => {
+    if (menu?.getAttribute('aria-expanded') === 'true' && !event.target.closest('.a-nav')) menu.click();
+  });
+
+  const steps = [...document.querySelectorAll('[data-process-step]')];
+  const processImages = [...document.querySelectorAll('.process-visual img')];
+  steps.forEach((button,index) => button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'true';
+    steps.forEach((step,i) => {
+      const expanded = !open && index === i;
+      step.setAttribute('aria-expanded',String(expanded));
+      document.getElementById(step.getAttribute('aria-controls')).setAttribute('aria-hidden',String(!expanded));
+    });
+    showFrame(processImages,index);
+    $('.process-count span').textContent = String(index+1).padStart(2,'0');
+  }));
   if(!$('#configuration-result'))return;
   const Care=window.AtlasCare;
   const {extras}=Care;
@@ -61,7 +172,7 @@
     $('#package-title').textContent=c.pack.title;
     $('#package-included').innerHTML=c.pack.items.map(text=>`<li>${icon('check')}${text}</li>`).join('');
     $('#estimate-price').textContent='от '+money(c.total);
-    $('#mobile-estimate-price').textContent='от '+money(c.total);
+    $('#preview-price-value').textContent='от '+money(c.total);
     $('#estimate-duration').textContent='Программа: '+c.pack.time+(c.chosen.length?' · дополнения могут увеличить срок':'');
     $('#estimate-breakdown').innerHTML=`<div><span>${c.pack.title}</span><span>${money(c.base)}</span></div>`+c.chosen.map(item=>`<div><span>${item.title}</span><span>${money(Math.round(item.price*c.factor))}</span></div>`).join('');
     window.AtlasShowroom?.update({vehicle:c.vehicle,key:c.key,extras:c.effective,changed});
