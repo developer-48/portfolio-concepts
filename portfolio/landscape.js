@@ -1,14 +1,19 @@
 // A height field etched in contour lines. Draw each plane once, then move the
-// three cached layers at different depths with the page's background loop.
+// cached layers at different depths with the page's background loop.
 function createLandscape(root) {
-  const layers = [...root.children];
+  const layers = [...root.querySelectorAll('.sky, .mountains')];
+  const planes = layers.map(layer => layer.querySelector('canvas') || layer);
+  const panel = root.querySelector('.code-view');
+  const divider = root.querySelector('.scan');
+  const clamp = (n, min = 0, max = 1) => Math.min(max, Math.max(min, n));
   const orbit = root.querySelector('.orbit');
   const style = getComputedStyle(root);
   const paper = style.getPropertyValue('--paper').trim();
   const accent = style.getPropertyValue('--accent-rgb').split(',').map(Number);
   const light = style.getPropertyValue('--moon-light').trim();
   const shadow = style.getPropertyValue('--moon-shadow').trim();
-  let width, height, scale, unit, cx, cy;
+  let width, height, scale, unit, cx, cy, compact;
+  let lastX = .64, lastY = .35, lastScroll = scrollY;
   let seed;
   function random() {
     seed = Math.imul(1664525, seed) + 1013904223 | 0;
@@ -137,20 +142,141 @@ function createLandscape(root) {
     }
   }
 
+  // Decorative source follows the luminance of the cached landscape.
+  // Read pixels just once on resize, never while the divider is moving.
+  const source = [
+    'import { useRef, useEffect } from "react";',
+    'import "./landscape.css";',
+    '',
+    'export function Landscape({ depth, radius }) {',
+    '  const ref = useRef(null);',
+    '  const [x, y] = usePointer();',
+    '',
+    '  useEffect(() => {',
+    '    const view = ref.current;',
+    '    view.style.setProperty("--x", x);',
+    '    view.style.setProperty("--y", y);',
+    '  }, [x, y]);',
+    '',
+    '  return (',
+    '    <section className="scene" ref={ref}>',
+    '      <Sky light="moonlight" />',
+    '      <Orbit radius={radius} />',
+    '      <Mountain depth={depth} />',
+    '      <Mountain depth={depth + 1} />',
+    '    </section>',
+    '  );',
+    '}',
+    '',
+    '.scene {',
+    '  display: grid;',
+    '  position: relative;',
+    '  isolation: isolate;',
+    '  grid-template-columns: repeat(12, 1fr);',
+    '  background: var(--night);',
+    '}',
+    '',
+    '@media (max-width: 740px) {',
+    '  .scene {',
+    '    grid-column: 1 / -1;',
+    '    height: clamp(280px, 76vw, 410px);',
+    '  }',
+    '}'
+  ];
+
+  function drawCode() {
+    const start = cx - unit * (compact ? 2.17 : 1.886);
+    const end = cx + unit * 1.65;
+    const top = cy - unit * 1.47;
+    const bottom = Math.min(height, cy + unit * 2.39);
+    const size = compact ? clamp(unit * .097, 7, 10) : clamp(unit * .075, 9.5, 15);
+    const step = size * 1.36;
+    const mono = 'Menlo,Consolas,monospace';
+    const base = document.createElement('canvas');
+    base.width = width;
+    base.height = height;
+    const image = base.getContext('2d');
+    image.fillStyle = paper;
+    image.fillRect(0, 0, width, height);
+    for (const plane of planes) image.drawImage(plane, 0, 0, width, height);
+
+    const left = Math.max(0, Math.floor(start - size * 3));
+    const map = image.getImageData(left, 0, width - left, height);
+    function brightness(x, y) {
+      const index = Math.floor(y) * map.width + Math.floor(x) - left;
+      return (map.data[index * 4 + 2] || 0) / 255;
+    }
+
+    const canvas = panel.querySelector('canvas');
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+    ctx.fillStyle = paper;
+    ctx.fillRect(0, 0, width, height);
+    ctx.globalAlpha = .31;
+    ctx.drawImage(base, 0, 0, width, height);
+    ctx.globalAlpha = 1;
+    ctx.font = '500 ' + size + 'px ' + mono;
+    ctx.textBaseline = 'middle';
+    const pitch = ctx.measureText('M').width;
+    const limit = Math.ceil((end - start) / pitch);
+    for (let i = 0; i < source.length; i++) {
+      const line = source[i];
+      const y = top + step / 2 + i * step;
+      if (y > bottom) break;
+      ctx.font = '400 ' + size * .76 + 'px ' + mono;
+      ctx.textAlign = 'right';
+      ctx.fillStyle = 'rgba(151,187,218,.44)';
+      ctx.fillText(String(i + 1).padStart(2, '0'), start - pitch * 1.7, y);
+      ctx.font = '500 ' + size + 'px ' + mono;
+      ctx.textAlign = 'left';
+      let quoted = false;
+      for (let j = 0; j < Math.min(line.length, limit); j++) {
+        const token = line[j];
+        if (token === ' ') continue;
+        const x = start + pitch * j;
+        const exposure = Math.max(brightness(x, y), brightness(x, y - step * .22), brightness(x, y + step * .22));
+        const punctuation = '<>=/{}()[].;:-'.includes(token);
+        const tone = punctuation ? '#93d2fe' : quoted ? '#91c3de' : '#dcecf8';
+        ctx.fillStyle = exposure > .46 ? '#d3edff' : tone;
+        ctx.globalAlpha = clamp(.25 + exposure * .89 + (j < 8 ? .045 : 0));
+        ctx.fillText(token, x, y);
+        if (token === '"') quoted = !quoted;
+      }
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'destination-in';
+    const vertical = ctx.createLinearGradient(0, top, 0, bottom);
+    vertical.addColorStop(0, '#0000');
+    vertical.addColorStop(.14, '#000');
+    vertical.addColorStop(.60, '#000');
+    vertical.addColorStop(compact ? .79 : .97, '#0000');
+    ctx.fillStyle = vertical;
+    ctx.fillRect(0, 0, width, height);
+    const fade = ctx.createLinearGradient(start - 5 * pitch, 0, start + 3 * pitch, 0);
+    fade.addColorStop(0, '#0000');
+    fade.addColorStop(1, '#000');
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, 0, width, height);
+    divider.style.top = top + 'px';
+    divider.style.height = bottom - top + 'px';
+  }
+
   function resize() {
     const w = root.clientWidth, h = root.clientHeight;
     if (!w || !h || (w === width && h === height)) return;
     width = w; height = h;
-    scale = Math.min(2, devicePixelRatio, 2200 / width);
-    const compact = matchMedia('(max-width: 740px)').matches;
+    scale = Math.min(2, devicePixelRatio, 2400 / width);
+    compact = matchMedia('(max-width: 740px)').matches;
     unit = compact ? Math.min(width * .218, height * .255) : Math.min(width * .112, height * .235);
-    cx = width * (compact ? .58 : .742);
+    cx = width * (compact ? .536 : .742);
     cy = height * (compact ? .40 : .452);
     orbit.style.left = cx + 'px';
     orbit.style.top = cy + 'px';
     orbit.style.setProperty('--radius', unit + 'px');
-    layers.forEach((layer, i) => {
-      const canvas = i === 0 ? layer.querySelector('canvas') : layer;
+    planes.forEach((canvas, i) => {
       canvas.width = Math.round(width * scale);
       canvas.height = Math.round(height * scale);
       const ctx = canvas.getContext('2d');
@@ -158,15 +284,27 @@ function createLandscape(root) {
       if (i === 0) drawSky(ctx);
       else drawRange(ctx, i - 1);
     });
+    drawCode();
+    move(lastX, lastY, lastScroll);
   }
 
   function move(x, y, scroll) {
+    lastX = x;
+    lastY = y;
+    lastScroll = scroll;
+    const progress = clamp(scroll / (compact ? Math.max(innerHeight * .76, height) : height));
     const dx = (x - .5) * unit, dy = (y - .5) * unit;
     layers.forEach((layer, i) => {
       const depth = [.045, .12, .23][i];
-      const offset = Math.min(scroll, height) * [.24, .12, .04][i];
+      const offset = progress * height * [.24, .12, .04][i];
       layer.style.transform = 'translate3d(' + (-dx * depth) + 'px,' + (offset - dy * depth) + 'px,0)';
     });
+    const shift = (x - .64) * (compact ? 2.55 : 2.28);
+    const cut = cx + unit * (shift - .09 + .46 * progress);
+    const offsetY = height * progress * .095;
+    panel.style.clipPath = 'inset(0 ' + (width - cut) + 'px 0 0)';
+    panel.style.transform = 'translate3d(0,' + offsetY + 'px,0)';
+    divider.style.transform = 'translate3d(' + cut + 'px,' + offsetY + 'px,0)';
   }
   resize();
   // Rebuild only after a live window resize settles.

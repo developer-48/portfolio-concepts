@@ -73,8 +73,37 @@ h1 span { display: block }
 .to-work { padding-block: 14px }
 .to-work .icon { width: 19px; height: 19px; transition: transform .3s }
 .to-work:hover .icon { transform: translateY(3px) }
-.landscape { position: absolute; inset: 0 -3%; z-index: -1; pointer-events: none; mask-image: linear-gradient(#000 77%,transparent 100%) }
-.sky { position: absolute; inset: 0 }
+.landscape { position: absolute; overflow: hidden; inset: 0 -3%; z-index: -1; pointer-events: none; mask-image: linear-gradient(#000 77%,transparent 100%) }
+.sky, .code-view { position: absolute; inset: 0 }
+.hero-inner { touch-action: pan-y pinch-zoom }
+.code-view { will-change: clip-path }
+.scan {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(transparent, #b7dafa 20%, #fff 55%, #c6e5fd 78%, transparent);
+  will-change: transform;
+}
+.scan::before { content: ""; position: absolute; inset: 6% -5px; background: #a4d5ff3d; filter: blur(9px) }
+.reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: clamp(30px, 2.7vw, 44px);
+  aspect-ratio: 1;
+  border: 1px solid #d6ecffbb;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #324963, #0c131d 75%);
+  box-shadow: 0 3px 20px #0008, 0 0 15px #8acbff4a;
+  color: #def2ff;
+}
+.reticle svg { width: 63% }
+@media (min-width: 741px) and (max-width: 930px) {
+  .code-view { mask-image: linear-gradient(to right, transparent 45%, black 55%) }
+}
 .orbit {
   position: absolute;
   width: calc(3.46 * var(--radius));
@@ -97,7 +126,7 @@ h1 span { display: block }
 .orbit i+i { --start: 93%; animation-duration: 74s }
 .landscape.is-moving .orbit i { animation-play-state: running }
 @keyframes orbit { to { offset-distance: calc(var(--start) + 100%) } }
-.landscape canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.landscape canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100% }
 .mountains { mask-image: linear-gradient(to right, transparent 28%, #0001 37%, #000 56%) }
 .scene-controls { position: absolute; right: 0; bottom: clamp(52px, 5vw, 88px); display: flex; align-items: center; gap: 24px; color: #dfdedd }
 .location { display: flex; align-items: center; gap: 9px; font-size: 14px; letter-spacing: -.02em }
@@ -248,6 +277,7 @@ dialog::backdrop { background: #07080dbd; backdrop-filter: blur(7px) }
   .hero-actions .telegram-button { padding: 15px 19px }
   .landscape { inset: auto -3% 0; height: var(--scene); mask-image: linear-gradient(transparent,black 14% 75%,transparent 100%) }
   .mountains { mask-image: none }
+  .reticle { width: 26px; top: 49% }
   .scene-controls { width: 100%; justify-content: space-between; bottom: 20px }
   .location { font-size: 13px }
   .work { padding-top: 32px }
