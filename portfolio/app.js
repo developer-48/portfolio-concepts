@@ -1,10 +1,55 @@
 (() => {
   const menu = document.querySelector('.menu-button');
   const nav = document.getElementById('navigation');
-  const closeMenu = () => { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', 'Открыть меню'); };
-  menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; nav.classList.toggle('is-open', open); menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню'); });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  }
+  menu.addEventListener('click', event => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    setMenu(open);
+    if (open && !event.detail) nav.querySelector('a').focus();
+  });
+  document.addEventListener('click', event => {
+    if (nav.classList.contains('is-open') && !menu.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (nav.classList.contains('is-open') && !nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+  });
+  matchMedia('(max-width: 740px)').addEventListener('change', () => setMenu(false));
+
+  const clock = document.getElementById('local-time');
+  const localTime = new Intl.DateTimeFormat('ru-RU', {
+    timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit'
+  });
+  function updateTime() {
+    clock.dateTime = clock.textContent = localTime.format(new Date());
+    setTimeout(updateTime, 60000 - Date.now() % 60000);
+  }
+  updateTime();
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const grid = document.querySelector('.project-grid');
+  const showcase = document.querySelector('.showcase');
+  const views = document.querySelectorAll('[data-view]');
+  views.forEach(button => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    views.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    grid.hidden = button.dataset.view !== 'grid';
+    showcase.hidden = !grid.hidden;
+    if (window.gsap && !reducedMotion.matches) {
+      gsap.fromTo(grid.hidden ? showcase : grid, { y: 8 },
+        { y: 0, duration: .38, ease: 'power2.out', clearProps: 'transform', overwrite: true });
+    }
+  }));
+
   const projects = {
     kf21: { title: 'KF21', url: 'https://kf21.ru/', caption: 'Сайт образовательного проекта · Разработка с нуля по макету', description: 'Публичный лендинг образовательного проекта. Реализовал сайт с нуля по предоставленному макету.', role: 'Выполнил фронтенд-реализацию всего лендинга, адаптивную вёрстку и собственные визуальные доработки.', status: 'Показан публичный лендинг. Опыт работы над личными кабинетами описан отдельно.' },
     donuts: { title: '39 Donuts', url: 'https://developer-48.github.io/39donuts-franchise-concept-demo/', caption: 'Редизайн сайта франшизы · Дизайн и разработка', description: 'Самостоятельный редизайн рекламного сайта франшизы: структура, визуальная концепция и реализация.', role: 'Полностью разработал новый дизайн и сайт без участия других дизайнеров и разработчиков.', status: 'Здесь доступна демонстрация редизайна.' },
@@ -37,6 +82,7 @@
     const stage = document.getElementById('showcase-link');
     stage.dataset.project = key;
     stage.href = project.url;
+    document.getElementById('preview-detail').dataset.case = key;
     stage.setAttribute('aria-label', 'Открыть ' + project.title);
     document.getElementById('showcase-caption').textContent = project.caption;
   }));
@@ -46,15 +92,11 @@
     for (const [id, text] of Object.entries({ 'case-title': project.title, 'case-description': project.description, 'case-role': project.role, 'case-status': project.status })) document.getElementById(id).textContent = text;
     document.getElementById('case-link').href = project.url;
     dialog.showModal();
+    dialog.scrollTop = 0;
   }));
   document.getElementById('close-case').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target !== dialog) return; const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); });
-  if (!window.gsap || !window.ScrollTrigger) return;
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.from('.hero h1', { y: 22, duration: 1.05, ease: 'power3.out' });
-    document.querySelectorAll('.project-media:not(.media-donuts, .media-kf21) .media-image img').forEach(image => gsap.fromTo(image, { scale: 1.06, yPercent: -1.8 }, { scale: 1.06, yPercent: 1.8, ease: 'none', scrollTrigger: { trigger: image.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
-    gsap.to('.hero-specialty', { x: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
-  });
-  document.fonts.ready.then(() => ScrollTrigger.refresh());
+  if (window.gsap && !reducedMotion.matches) {
+    gsap.from('.hero-content > *', { y: 17, duration: .8, stagger: .06, ease: 'power3.out', clearProps: 'transform' });
+  }
 })();

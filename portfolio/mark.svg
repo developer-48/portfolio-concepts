@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -58 216 216" color="#a4cfee">
+ <rect x="-12" y="-58" width="216" height="216" rx="48" fill="#0c0f13"/>
+ <g id="monogram" fill="#f3f5f7">
+  <path d="M0 0H27L47 30L33.5 50.25Z"/>
+  <path fill="currentColor" d="M39 100V54L67 12Q75 0 90 0H110L96 21H90L63 61.5V100Z"/>
+  <path d="M118 0H192L178 21H124Q111 21 111 30Q111 37 122 38.5L148 42Q179 46.17 179 69Q179 100 143 100H70L84 79H142Q155 79 155 70Q155 63 144 61.5L118 58Q88 53.96 88 34Q88 23 97 23H102.6667Z"/>
+ </g>
+</svg>
