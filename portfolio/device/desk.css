@@ -532,3 +532,14 @@ html:not(.desk-pending,.desk-ready) .copy-contact{display:none}
 #work .direct-work strong{font-size:18px}
 #work .direct-work small{display:block;font-size:14px}
 #work .direct-work .icon{width:18px;height:18px;color:var(--accent)}
+
+#work[data-project=forma] .page-area,
+#work[data-project=forma] .screen-poster {background:#14191c}
+#work[data-project=forma] .screen-poster img {object-fit:cover;object-position:top}
+#work[data-project=forma] .quick-sections [data-section="1"] {color:var(--accent);font-weight:550}
+@media(max-width:480px){
+  #work[data-project=forma] .quick-sections {font-size:clamp(11px,3.2vw,14px);gap:clamp(6px,2.4vw,14px)}
+}
+.desk-choice:last-child .desk-icon {background:#11161a}
+.desk-choice:last-child .desk-icon svg {width:86%}
+.desk-choice:last-child .desk-icon circle {stroke:none}
