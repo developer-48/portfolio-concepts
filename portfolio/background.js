@@ -1,8 +1,14 @@
-(() => {
+(function startBackground() {
   const canvas = document.getElementById('flow-background');
+  // WebKit can execute deferred scripts before the theme has been applied.
+  // Do not feed an empty RGB triplet to CanvasGradient or measure unstyled layers.
+  const accent = getComputedStyle(canvas).getPropertyValue('--accent-rgb').trim();
+  if (!accent) {
+    if (document.readyState !== 'complete') window.addEventListener('load', startBackground, { once: true });
+    return;
+  }
   const context = canvas.getContext('2d', { alpha: true });
   if (!context) return;
-  const accent = getComputedStyle(canvas).getPropertyValue('--accent-rgb').trim();
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const control = document.getElementById('motion-toggle');
   const landscape = document.querySelector('.landscape');
