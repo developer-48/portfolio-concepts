@@ -543,3 +543,10 @@ html:not(.desk-pending,.desk-ready) .copy-contact{display:none}
 .desk-choice:last-child .desk-icon {background:#11161a}
 .desk-choice:last-child .desk-icon svg {width:86%}
 .desk-choice:last-child .desk-icon circle {stroke:none}
+/* Maintain the site's minimum phone viewport within a narrower portfolio column. */
+@media(max-width:359px){
+ #work[data-project=forma][data-view=site] .page-area {
+   width:320px;height:var(--forma-height,100%);transform-origin:top left;
+   transform:scale(var(--forma-scale,1));
+ }
+}
