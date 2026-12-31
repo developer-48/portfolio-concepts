@@ -269,24 +269,16 @@
 #work[data-view=site] .quick-sections:before,
 #work[data-view=site] .display:after,
 #work[data-view=site] .screen-poster:after{display:none}
-#work[data-view=site] .display{inset:10px 3.36% 0;width:auto;height:auto;will-change:auto;transform:none!important;user-select:text}
-#work[data-view=site] .display-inner{border-radius:clamp(14px,1.35vw,25px);box-shadow:0 0 0 1px #ffffff20}
+#work[data-view=site] .display{inset:0;width:auto;height:auto;will-change:auto;transform:none!important;user-select:text}
+#work[data-view=site] .display-inner{box-shadow:0 0 0 1px #ffffff20}
 #work[data-view=site] .browser-surface{border-radius:inherit;transform:none!important}
-#work[data-view=site] .page-area{top:0;width:1440px;height:var(--site-height,855px);transform:scale(var(--site-scale,1));transform-origin:top left}
+#work[data-view=site] .page-area{top:0;width:100%;height:100%;transform:none}
 #work[data-view=site] .screen-poster{transform:none!important;will-change:auto;background:var(--panel)}
-#work[data-view=site] .screen-poster img{height:100%;object-fit:fill}
-#work[data-view=site] .quick-sections{gap:clamp(22px,2.1vw,36px);font-size:clamp(14px,1.05vw,17px)}
+#work[data-view=site] .screen-poster img{height:100%;object-fit:cover;object-position:top center}
 #work[data-view=site] .site-hint{z-index:2;max-width:95%;bottom:16px;padding:10px 12px 10px 18px;font-size:14px;gap:15px}
 #work[data-view=site] .site-hint a{gap:6px}
 #work[data-view=site] .site-hint button{width:30px;height:30px}
-@media(max-width:960px){
- #work[data-view=site] .display{inset:0}
-}
 @media(max-width:665px){
- #work[data-view=site] .laptop{margin-inline:0;aspect-ratio:auto;height:clamp(330px,54svh,540px)}
- #work[data-view=site] .page-area{width:100%;height:100%;transform:none}
- #work[data-view=site] .quick-sections{font-size:clamp(11px,3.2vw,15px);gap:clamp(8px,3.3vw,20px)}
- #work[data-view=site] .screen-poster img{height:auto;min-height:100%;object-fit:cover}
  #work[data-view=site] .site-hint{width:94%;font-size:13px;white-space:normal;gap:9px;padding:10px 9px 10px 14px;border-radius:18px}
  #work[data-view=site] .site-hint a,#work[data-view=site] .site-hint button{flex:none}
 }
@@ -543,10 +535,196 @@ html:not(.desk-pending,.desk-ready) .copy-contact{display:none}
 .desk-choice:last-child .desk-icon {background:#11161a}
 .desk-choice:last-child .desk-icon svg {width:86%}
 .desk-choice:last-child .desk-icon circle {stroke:none}
-/* Maintain the site's minimum phone viewport within a narrower portfolio column. */
-@media(max-width:359px){
- #work[data-project=forma][data-view=site] .page-area {
-   width:320px;height:var(--forma-height,100%);transform-origin:top left;
-   transform:scale(var(--forma-scale,1));
+
+/* A normal document section with one responsive frame shared by both views. */
+#work:not([data-view=site]) :is(.reader-title,.reader-sections,.reader-about,.reader-return){display:none}
+#work[data-view=site]{
+ --gutter:inherit;
+ --top:clamp(122px,15.2svh,150px);
+ --bottom:clamp(54px,6.6svh,68px);
+ padding-top:0;scroll-margin-top:-36px;
+}
+/* Keep keyboard focus in the toolbar without reserving space for the page header. */
+html:has(#work[data-view=site] .workspace:focus-within){scroll-padding-top:0}
+#work[data-view=site]:has(.workspace:focus-within){scroll-margin-top:0}
+#work[data-view=site] .workspace{
+ width:100%;background:var(--paper);
+ height:100vh;height:100dvh;min-height:290px;position:relative;
+ grid-template-columns:1fr;grid-template-rows:var(--top) minmax(0,1fr) var(--bottom);
+ align-items:stretch;gap:0;overflow-anchor:none;
+}
+.reader-short,#work[data-view=site] .desk-title{display:none}
+#work[data-view=site] .desk-menu{
+ position:relative;display:grid;align-content:space-evenly;align-items:center;
+ grid-template-columns:1fr auto auto;gap:0 18px;
+}
+#work[data-view=site] .desk-heading{display:contents}
+#work[data-view=site] #work-title{
+ font-size:clamp(21px,1.9vw,32px);line-height:1.13;letter-spacing:-.043em;
+ margin:0;white-space:normal;text-wrap:balance
+}
+#work[data-view=site] .desk-switch{display:flex;padding:3px;gap:2px;width:max-content;border-radius:26px}
+#work[data-view=site] .desk-switch button{
+ display:flex;align-items:center;gap:7px;min-height:38px;padding:0 15px;
+ font-size:14px;font-weight:500;line-height:1;border-radius:23px
+}
+#work[data-view=site] .desk-switch button i{font-size:18px}
+#work[data-view=site] .desk-switch small{display:none}
+#work[data-view=site] .desk-actions{justify-self:end;width:auto;margin:0;grid-area:1/3}
+#work[data-view=site] .visit{height:44px;font-size:15px;gap:17px;padding:5px 5px 5px 19px}
+#work[data-view=site] .visit i{width:34px;height:34px}
+
+#work[data-view=site] .desk-strip{
+ position:relative;display:flex;align-items:center;gap:14px;min-width:0;grid-row:2;grid-column:1/-1
+}
+#work[data-view=site] .strip-arrow{
+ position:static;transform:none;width:44px;height:44px;display:grid;place-items:center;
+ border-radius:50%;border:1px solid #ffffff29;color:#dbe5ed;font-size:20px;flex:none
+}
+#work[data-view=site] .strip-arrow i{background:none;box-shadow:none;border:0;width:1em;height:1em}
+#work[data-view=site] .strip-arrow:is(:hover,:focus-visible){background:#a4cfee1a;border-color:#a4cfee80;color:var(--accent)}
+
+#work[data-view=site] .desk-list{
+ display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);align-items:stretch;
+ flex:1;gap:6px;mask:none;overflow:visible;margin:0;padding:0;scroll-padding:0
+}
+#work[data-view=site] .desk-choice{
+ --sq:clamp(26px,2.1vw,34px);display:flex;align-items:center;justify-content:center;gap:10px;
+ width:auto;min-height:clamp(46px,5.8svh,56px);white-space:nowrap;line-height:1.15;
+ border:1px solid transparent;border-radius:14px;padding:4px 11px;background:transparent;color:#c8d1d9
+}
+#work[data-view=site] .desk-choice:before,#work[data-view=site] .desk-choice:after,
+#work[data-view=site] .desk-choice>i,#work[data-view=site] .desk-choice small,
+#work[data-view=site] .desk-choice strong:after{display:none}
+#work[data-view=site] .desk-choice:hover{background:#ffffff0b}
+#work[data-view=site] .desk-choice[aria-pressed=true]{background:#192a38;color:var(--accent);border-color:#a4cfee61}
+#work[data-view=site] .desk-project{font-size:clamp(15px,1.17vw,18px);font-weight:500;letter-spacing:-.025em}
+#work[data-view=site] .desk-project strong{font:inherit;letter-spacing:inherit}
+#work[data-view=site] .desk-choice:focus-visible{outline-offset:1px}
+#work[data-view=site] .desk-right{display:contents}
+#work[data-view=site] .laptop{
+ grid-row:2;min-height:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;margin:0;
+ user-select:auto;touch-action:auto;
+}
+#work[data-view=site] .display-inner{border-radius:clamp(12px,1.4vw,25px)}
+#work[data-project=forma][data-view=site] .page-area{
+ min-width:320px;height:var(--forma-height,100%);transform-origin:top left;
+ transform:scale(var(--forma-scale,1))
+}
+/* Keep the wheel on the portfolio until activation. The iframe itself stays
+   hit-testable from first paint so Chromium can scroll it after activation. */
+#work[data-view=site]:not([data-reading]) .browser-surface:after{
+ content:'';position:absolute;inset:0;z-index:1;transform:translateZ(0);
+ cursor:pointer;user-select:none;touch-action:pan-y pinch-zoom;
+}
+#work[data-reading] .display-inner{box-shadow:0 0 0 2px var(--accent)}
+.reader-start,.reader-done{
+ display:inline-flex;align-items:center;justify-self:start;gap:7px;min-height:44px;
+ font-size:15px;color:var(--accent);font-weight:550
+}
+.reader-start i,.reader-done i{font-size:18px}
+#work:has(.browser-surface:hover) .reader-start,.reader-start:hover{color:white}
+.reader-done kbd{font:500 12px var(--mono);padding:3px 6px;border-radius:6px;border:1px solid #ffffff3d;color:#ced7df;margin-left:4px}
+.reader-done:hover{color:white}
+#work[data-view=site] .under{position:relative;grid-row:3;height:auto;margin:0}
+#work[data-view=site] .view-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+#work[data-view=site] .quick-sections{gap:clamp(16px,2vw,40px);font-size:clamp(14px,1.05vw,17px)}
+#work[data-view=site] .quick-sections button{min-height:42px}
+#work[data-view=site] .quick-sections button:after{bottom:0}
+.reader-about,.reader-return,.reader-sections{
+ display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:15px;font-weight:500;gap:8px
+}
+.reader-about{justify-self:end}
+.reader-about i,.reader-return i,.reader-sections i{font-size:18px}
+.reader-about:hover,.reader-sections:hover,.reader-return:hover{color:var(--ink)}
+.reader-sections{display:none}
+#work[data-view=site] .reader-return{margin-top:24px}
+#work[data-view=site] .note-content{margin-top:14px}
+@media(max-width:1100px){
+ #work[data-view=site] .desk-switch button{font-size:13px;padding:0 11px;gap:5px}
+ #work[data-view=site] .visit{font-size:14px;gap:12px}
+
+ #work[data-view=site] .desk-menu{column-gap:12px}
+ #work[data-view=site] .desk-strip{gap:6px}
+ #work[data-view=site] .desk-list{gap:3px}
+ #work[data-view=site] .desk-choice{gap:7px;padding-inline:8px;--sq:24px}
+ #work[data-view=site] .desk-project{font-size:14px}
+}
+@media(max-width:980px){
+ #work[data-view=site] .desk-project strong{display:none}
+ #work[data-view=site] .reader-short{display:inline}
+}
+@media(max-width:860px){
+ #work[data-view=site]{--top:116px;--bottom:54px}
+ #work[data-view=site] .desk-menu{position:static;grid-template-columns:1fr auto}
+ #work[data-view=site] .desk-actions{grid-area:1/2}
+ #work[data-view=site] .desk-switch{position:absolute;left:0;bottom:0;height:var(--bottom);align-items:center;border:0;background:none;padding:0}
+ #work[data-view=site] .desk-switch button[data-view=site]{display:none}
+ #work[data-view=site] .desk-switch button[data-view=laptop]{min-height:44px;font-size:14px;gap:7px;padding:0}
+ #work[data-view=site] .desk-switch button i{font-size:19px;color:var(--accent)}
+
+ #work[data-view=site] .reader-sections[aria-expanded=true]+.quick-sections{
+ display:flex;position:absolute;flex-flow:column nowrap;gap:3px;align-items:stretch;
+ left:50%;transform:translateX(-50%);z-index:6;margin:0;mask:none;
+ width:min(250px,100vw - 24px);padding:7px;max-height:calc(100dvh - var(--bottom) - 16px);
+ overflow:auto;overscroll-behavior:contain;border-radius:22px;background:#141a20;border:1px solid #ffffff29;box-shadow:0 12px 44px #0006;
+ bottom:calc(100% + 4px);justify-content:flex-start
  }
+ #work[data-view=site] .view-nav{grid-template-columns:1fr 1fr 1fr;gap:0}
+ #work[data-view=site] .reader-sections{display:inline-flex;position:relative;align-items:center;justify-self:center;grid-area:1/2;justify-content:center;color:#e5e9ec}
+ #work[data-view=site] .reader-sections i{color:var(--accent)}
+ #work[data-view=site] .reader-sections[aria-expanded=false]+.quick-sections{display:none}
+ #work[data-view=site] .quick-sections button{
+  display:flex;justify-content:flex-start;gap:4px;padding:0 15px;margin:0;color:#e5e9ec;font-size:15px;min-height:45px;border-radius:13px;flex:none
+ }
+ #work[data-view=site] .quick-sections button:after,#work[data-view=site] .quick-sections button [data-symbol]{display:none}
+ #work[data-view=site] .quick-sections button[aria-current=true]{color:var(--accent);background:#21313e}
+ #work[data-view=site] .quick-sections.has-map button span{display:inline}
+ #work[data-view=site] .quick-sections .reader-about{color:var(--accent);border-top:1px solid #ffffff24;border-radius:0}
+ #work[data-view=site] .quick-sections .reader-about i{display:inline-flex}
+ .reader-done kbd{display:none}
+ .reader-start,.reader-done{grid-row:1;grid-column:3;justify-self:end;font-size:14px}
+ .reader-sections{font-size:14px;gap:6px}
+}
+
+@media(max-width:720px){
+ #work[data-view=site]{--top:126px;--bottom:calc(52px + env(safe-area-inset-bottom))}
+ #work[data-view=site] .desk-menu{grid-template-columns:minmax(0,1fr) repeat(3,44px);column-gap:4px}
+ #work[data-view=site] #work-title{font-size:clamp(16px,4.7vw,21px);line-height:1.15;letter-spacing:-.035em;padding-right:6px}
+ #work[data-view=site] .desk-strip{display:contents}
+ #work[data-view=site] .strip-arrow{border:0}
+ #work[data-view=site] .strip-arrow i{width:36px;height:36px;justify-content:center;align-items:center;border:1px solid #ffffff2b;border-radius:50%}
+ #work[data-view=site] .strip-arrow.previous{grid-area:1/2}
+ #work[data-view=site] .strip-arrow.next{grid-area:1/3}
+ #work[data-view=site] .desk-actions{grid-area:1/4}
+ #work[data-view=site] .visit{height:44px;width:44px;justify-content:center;padding:0}
+ #work[data-view=site] .visit span{display:none}
+ #work[data-view=site] .visit i{background:none;color:#111a23}
+ #work[data-view=site] .visit svg{width:21px;height:21px}
+
+ #work[data-view=site] .desk-switch,#work[data-view=site] .under{padding-bottom:env(safe-area-inset-bottom)}
+ #work[data-view=site] .desk-list{grid-row:2;grid-column:1/-1;gap:2px}
+ #work[data-view=site] .desk-choice{flex-direction:column;--sq:24px;min-height:54px;padding:4px;gap:5px;border-radius:12px}
+ #work[data-view=site] .desk-project{font-size:clamp(11px,3.06vw,14px)}
+ .reader-start i{font-size:16px}
+}
+@media(max-width:405px){
+ #work[data-view=site] .desk-switch button[data-view=laptop],.reader-start,.reader-done,.reader-sections{gap:4px;font-size:13px}
+ #work[data-view=site] .view-nav{grid-template-columns:1fr auto 1fr}
+}
+@media(max-width:359px){
+ #work .reader-start i{display:none}
+ #work[data-view=site] .desk-menu{column-gap:1px}
+ #work[data-view=site] .desk-choice{--sq:22px;padding-inline:2px}
+}
+@media(max-height:500px){
+ #work[data-view=site]{--top:106px;--bottom:45px}
+ #work[data-view=site] #work-title{font-size:16px}
+ #work[data-view=site] .desk-choice{min-height:44px}
+}
+@media(max-height:500px) and (max-width:720px){
+ #work[data-view=site] .desk-choice{flex-direction:row;gap:5px;--sq:21px}
+}
+@media(max-height:500px) and (max-width:560px){
+ #work[data-view=site] .desk-choice .desk-icon{display:none}
 }
